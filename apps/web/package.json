@@ -1,0 +1,20 @@
+{
+  "name": "@scada/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3000 --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --port 3000 --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@scada/shared": "workspace:*",
+    "@tanstack/react-table": "^9.3.8",
+    "decimal.js": "^10.6.0",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "recharts": "^3.11.3"
+  }
+}

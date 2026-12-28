@@ -1,0 +1,17 @@
+{
+  "name": "@scada/database",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "scripts": {
+    "seed": "tsx src/seed.ts"
+  },
+  "dependencies": {
+    "@scada/shared": "workspace:*",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  }
+}

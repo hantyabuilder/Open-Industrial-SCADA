@@ -1,0 +1,6 @@
+{
+  "name": "open-industrial-scada-web",
+  "description": "Open-source Web-Based Industrial SCADA, PLC/Modbus Telemetry, Interactive HMI Mimic Canvas, ISA-18.2 Alarm Console, and High-Resolution Tag Historian Platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

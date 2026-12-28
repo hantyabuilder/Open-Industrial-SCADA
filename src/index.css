@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "IBM Plex Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0e1217;
+    color: #e8eef5;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth industrial SVG pipe flow animation */
+@keyframes scada-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pipe-flow-active {
+  stroke-dasharray: 8 8;
+  animation: scada-flow 0.9s linear infinite;
+}
+
+.pipe-flow-reverse {
+  stroke-dasharray: 8 8;
+  animation: scada-flow 0.9s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe-flow-active,
+  .pipe-flow-reverse {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars for dense telemetry tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e1217;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a3442;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4759;
+}

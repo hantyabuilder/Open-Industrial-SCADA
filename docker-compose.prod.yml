@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scada-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scada}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scada_secure_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-scada_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - scada_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scada} -d ${POSTGRES_DB:-scada_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  scada-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: open-industrial-scada-web
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-scada}:${POSTGRES_PASSWORD:-scada_secure_pass}@postgres:5432/${POSTGRES_DB:-scada_db}
+      VITE_SPONSOR_URL: ${VITE_SPONSOR_URL:-}
+    ports:
+      - "3000:3000"
+
+volumes:
+  scada_pg_data:
